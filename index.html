@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Achtung Deutsch — Гайд A1→C2</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap');
+
+  :root {
+    --bg: #0f0f0f;
+    --surface: #1a1a1a;
+    --surface2: #242424;
+    --accent: #f5c842;
+    --accent2: #e8a020;
+    --text: #e8e8e8;
+    --text-muted: #999;
+    --border: #2e2e2e;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    padding: 2rem 1rem;
+  }
+
+  .container { max-width: 780px; margin: 0 auto; }
+
+  /* HERO */
+  .hero {
+    text-align: center;
+    padding: 3rem 1.5rem 2.5rem;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--surface);
+    margin-bottom: 2rem;
+  }
+  .hero-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1rem;
+  }
+  .hero h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1.1;
+    margin-bottom: 0.5rem;
+  }
+  .hero-sub {
+    font-size: 1rem;
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+  }
+  .levels {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  .level {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    padding: 0.3rem 0.75rem;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+  .level.highlight { background: var(--accent); color: #000; border-color: var(--accent); }
+
+  /* SECTION */
+  .section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.75rem;
+    margin-bottom: 1.5rem;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-num {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--accent);
+    background: rgba(245,200,66,0.1);
+    border: 1px solid rgba(245,200,66,0.3);
+    padding: 0.25rem 0.5rem;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+  .section h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  /* CONTENT */
+  p { margin-bottom: 0.75rem; color: var(--text); }
+  p:last-child { margin-bottom: 0; }
+
+  .intro-text {
+    color: var(--text);
+    margin-bottom: 1.25rem;
+  }
+
+  /* REQUIREMENT BADGES */
+  .req-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 0.75rem;
+    margin: 1.25rem 0;
+  }
+  .req-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.9rem 1rem;
+  }
+  .req-level {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 0.25rem;
+  }
+  .req-desc { font-size: 0.85rem; color: var(--text-muted); }
+
+  /* COMPARE LISTS */
+  .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1rem 0; }
+  .compare-col { background: var(--surface2); border-radius: 10px; padding: 1rem; }
+  .compare-col h4 { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.75rem; }
+  .compare-col.plus h4 { color: #6fcf97; }
+  .compare-col.minus h4 { color: #eb5757; }
+  .compare-col ul { list-style: none; }
+  .compare-col ul li { font-size: 0.9rem; color: var(--text); padding: 0.3rem 0; border-bottom: 1px solid var(--border); }
+  .compare-col ul li:last-child { border-bottom: none; }
+  .compare-col.plus ul li::before { content: "✓ "; color: #6fcf97; }
+  .compare-col.minus ul li::before { content: "⚠ "; color: #eb5757; }
+
+  /* BOOK CARDS */
+  .book-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.1rem 1.25rem;
+    margin-bottom: 0.75rem;
+  }
+  .book-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 0.4rem;
+  }
+  .book-desc { font-size: 0.9rem; color: var(--text); margin-bottom: 0.6rem; }
+  .book-levels { display: flex; flex-direction: column; gap: 0.25rem; }
+  .book-level { font-size: 0.85rem; color: var(--text-muted); }
+  .book-level span { color: var(--accent2); font-weight: 600; margin-right: 0.4rem; }
+
+  /* TIP BOX */
+  .tip {
+    background: rgba(245,200,66,0.08);
+    border: 1px solid rgba(245,200,66,0.25);
+    border-radius: 10px;
+    padding: 0.9rem 1.1rem;
+    margin-top: 1.25rem;
+    font-size: 0.9rem;
+    color: var(--text);
+  }
+  .tip::before { content: "💡 ПОРАДА — "; font-weight: 700; color: var(--accent); }
+
+  /* PODCAST / CHANNEL LIST */
+  .item-list { display: flex; flex-direction: column; gap: 0.6rem; }
+  .item-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: start;
+    gap: 0.75rem;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.9rem 1rem;
+  }
+  .item-name { font-weight: 600; color: var(--text); font-size: 0.95rem; }
+  .item-sub { font-size: 0.82rem; color: var(--text-muted); margin-top: 0.15rem; }
+  .badge {
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.2rem 0.55rem;
+    border-radius: 5px;
+    white-space: nowrap;
+  }
+  .badge-a { background: rgba(111,207,151,0.15); color: #6fcf97; border: 1px solid rgba(111,207,151,0.3); }
+  .badge-b { background: rgba(245,200,66,0.12); color: var(--accent); border: 1px solid rgba(245,200,66,0.3); }
+  .badge-c { background: rgba(235,87,87,0.12); color: #eb5757; border: 1px solid rgba(235,87,87,0.3); }
+
+  /* TIPS LIST */
+  .tips-list { counter-reset: tip; display: flex; flex-direction: column; gap: 0.65rem; }
+  .tip-item {
+    counter-increment: tip;
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.9rem 1.1rem;
+  }
+  .tip-num {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--accent);
+    min-width: 1.8rem;
+  }
+  .tip-body strong { font-weight: 600; color: var(--text); display: block; margin-bottom: 0.2rem; font-size: 0.95rem; }
+  .tip-body p { font-size: 0.88rem; color: var(--text-muted); margin: 0; }
+
+  /* APP LIST */
+  .app-list { display: flex; flex-direction: column; gap: 0.6rem; }
+  .app-row {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.85rem 1rem;
+    font-size: 0.9rem;
+  }
+  .app-name { font-weight: 600; color: var(--accent); }
+  .app-desc { color: var(--text); margin-top: 0.15rem; }
+
+  /* BONUS TIPS */
+  .bonus-list { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; margin-top: 0.75rem; }
+  .bonus-list li { font-size: 0.9rem; color: var(--text); padding-left: 1.2rem; position: relative; }
+  .bonus-list li::before { content: "→"; color: var(--accent); position: absolute; left: 0; }
+
+  /* FOOTER */
+  .footer { text-align: center; padding: 2rem 0 1rem; color: var(--text-muted); font-size: 0.85rem; }
+  .footer strong { color: var(--accent); }
+
+  @media (max-width: 540px) {
+    .compare { grid-template-columns: 1fr; }
+    .req-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-label">Безкоштовний гайд · Самостійне навчання</div>
+    <h1>ACHTUNG<br>DEUTSCH</h1>
+    <div class="hero-sub">Німецька з нуля до C2 — самостійно, без курсів, без виїзду</div>
+    <div class="levels">
+      <span class="level highlight">A1</span>
+      <span class="level highlight">A2</span>
+      <span class="level highlight">B1</span>
+      <span class="level highlight">B2</span>
+      <span class="level highlight">C1</span>
+      <span class="level highlight">C2</span>
+    </div>
+  </div>
+
+  <!-- 01 ВАЖЛИВО -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <h2>Важливо для українців</h2>
+    </div>
+    <p class="intro-text">Якщо ти приїхав(ла) до Німеччини, Австрії чи Швейцарії — або просто плануєш — німецька відкриє більше дверей, ніж будь-яка інша мова. Ось що потрібно знати на старту:</p>
+
+    <div class="req-grid">
+      <div class="req-card">
+        <div class="req-level">A2–B1</div>
+        <div class="req-desc">для ВНЖ / інтеграції</div>
+      </div>
+      <div class="req-card">
+        <div class="req-level">B2</div>
+        <div class="req-desc">для роботи за фахом</div>
+      </div>
+      <div class="req-card">
+        <div class="req-level">C1</div>
+        <div class="req-desc">для університету (TestDaF)</div>
+      </div>
+    </div>
+
+    <div class="compare">
+      <div class="compare-col plus">
+        <h4>Що схоже на українську</h4>
+        <ul>
+          <li>Обидві мови мають відмінювання — ти вже знаєш логіку</li>
+          <li>Схожий принцип роду іменників (хоч їх три, не два)</li>
+          <li>Багато спільних слів через латинські корені</li>
+        </ul>
+      </div>
+      <div class="compare-col minus">
+        <h4>Що буде складно</h4>
+        <ul>
+          <li>Порядок слів — дієслово ЗАВЖДИ на другій позиції</li>
+          <li>Der / Die / Das — рід треба вчити разом зі словом</li>
+          <li>Складені слова типу Donaudampfschifffahrtsgesellschaft</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tip">Goethe-Institut має безкоштовні або пільгові курси для українців — перевіряй goethe.de</div>
+  </div>
+
+  <!-- 02 ПІДРУЧНИКИ -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <h2>Основні підручники</h2>
+    </div>
+    <p class="intro-text">Два видавництва, один принцип: чітка структура + тонна практики. Підручники нижче перевірені тисячами студентів і є золотим стандартом для самостійного навчання.</p>
+
+    <div class="book-card">
+      <div class="book-title">Begegnungen — A1 → B1</div>
+      <div class="book-desc">Anne Buscha & Szilvia Szita. Курс + робочий зошит в одній книзі. Кожна тема відпрацьовується через читання, граматику і письмо — не потрібно купувати нічого окремо.</div>
+      <div class="book-levels">
+        <div class="book-level"><span>A1+</span>Старт. Привітання, покупки, родина, базова граматика.</div>
+        <div class="book-level"><span>A2+</span>Поглиблення: минулий час, відмінки, побут.</div>
+        <div class="book-level"><span>B1+</span>Складні теми: думки, дискусія, плани на майбутнє.</div>
+      </div>
+    </div>
+
+    <div class="book-card">
+      <div class="book-title">Erkundungen — B2 → C2</div>
+      <div class="book-desc">Buscha, Raven, Szita / Schubert Verlag. Глибоке занурення: академічна лексика, нюанси стилістики, складні граматичні конструкції.</div>
+      <div class="book-levels">
+        <div class="book-level"><span>B2</span>Ділова мова, аргументація, інформаційні тексти.</div>
+        <div class="book-level"><span>C1</span>Академічне письмо, складний синтаксис, ідіоматика.</div>
+        <div class="book-level"><span>C2</span>Майстерність: стилі, риторика, пресупозиції.</div>
+      </div>
+    </div>
+
+    <div class="tip">PDF можна знайти на Scribd або PDFCoffee. Але підтримай авторів — купи книгу, якщо маєш змогу.</div>
+  </div>
+
+  <!-- 03 ГРАМАТИКА -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <h2>Граматика — без болю</h2>
+    </div>
+    <p class="intro-text">Німецька граматика складніша, ніж здається. Але з правильними книгами вона перетворюється на логічну систему, а не набір винятків.</p>
+
+    <div class="book-card">
+      <div class="book-title">Grammatik aktiv (Cornelsen) — A1 → C1</div>
+      <div class="book-levels">
+        <div class="book-level"><span>A1–B1</span>Інтуїтивні пояснення, відеоуроки від авторів, чіткий розподіл за рівнями. З цього починай!</div>
+        <div class="book-level"><span>B2–C1</span>Складні конструкції, суб'єктивні способи, пасивні форми.</div>
+      </div>
+    </div>
+
+    <div class="book-card">
+      <div class="book-title">A/B/C-Grammatik (Schubert Verlag) — A1 → C2</div>
+      <div class="book-desc">Більш академічний стиль. Використовуй паралельно з Grammatik aktiv для глибшого закріплення.</div>
+      <div class="book-levels">
+        <div class="book-level"><span>A-Grammatik</span>рівень A1–A2</div>
+        <div class="book-level"><span>B-Grammatik</span>рівень B1–B2</div>
+        <div class="book-level"><span>C-Grammatik</span>рівень C1–C2</div>
+      </div>
+    </div>
+
+    <div class="book-card">
+      <div class="book-title">Grammatik mit Sinn und Verstand (Klett) — B2 → C2</div>
+      <div class="book-desc">Дуже насичений підручник для фінального шліфування. Зберігай до рівня B2+.</div>
+    </div>
+
+    <div class="tip">У кінці книги — зведені таблиці відмінювань. Це твій щоденний довідник!</div>
+  </div>
+
+  <!-- 04 ЛЕКСИКА -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <h2>Лексика та іспити</h2>
+    </div>
+
+    <div class="book-card">
+      <div class="book-title">Uni? Sicher! Deutsch 3 — Wortschatzübungen (B2–C2)</div>
+      <div class="book-desc">Автор: Anja Mathes. Просунута лексика за тематичними блоками. Охоплює TestDaF, DSH, FSP. Незамінний, якщо готуєшся до академічного чи ділового мовлення.</div>
+    </div>
+
+    <div class="book-card">
+      <div class="book-title">Серія Mit Erfolg zum Goethe-Zertifikat (Klett)</div>
+      <div class="book-desc">Офіційні збірники для іспитів Goethe-Institut. Зразкові завдання + стратегії виконання + аудіо.</div>
+      <div class="book-levels">
+        <div class="book-level"><span>B2</span>Mit Erfolg zum Goethe-Zertifikat B2</div>
+        <div class="book-level"><span>C1</span>Mit Erfolg zum Goethe-Zertifikat C1</div>
+        <div class="book-level"><span>C2</span>Mit Erfolg zum Goethe-Zertifikat C2: GDS</div>
+      </div>
+    </div>
+
+    <div class="tip">Починай готуватись за 2–3 місяці до іспиту. Раніше — витрачаєш час впусту.</div>
+
+    <div style="margin-top: 1.25rem;">
+      <p style="font-weight:600; color: var(--accent); margin-bottom: 0.6rem;">🎯 Хитрі способи вчити слова</p>
+      <ul class="bonus-list">
+        <li>Вчи іменник ЗАВЖДИ з артиклем: не Haus, а das Haus</li>
+        <li>Клей стікери на предмети вдома — ефект занурення без поїздки</li>
+        <li>Anki або Quizlet: 15 хв повторення = 50 нових слів за тиждень</li>
+        <li>Читай меню, вивіски, рекламу — реальна мова краще підручника</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 05 ПОДКАСТИ -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">05</span>
+      <h2>Подкасти — німецька у вухо</h2>
+    </div>
+    <p class="intro-text">Слухати німецьку щодня — найшвидший спосіб перестати перекладати в голові. 99% подкастів нижче доступні безкоштовно у застосунку Deutschlandfunk або Spotify.</p>
+
+    <div class="item-list">
+      <div class="item-row">
+        <div><div class="item-name">Easy German</div><div class="item-sub">Spotify/YT · Вуличні інтерв'ю. Природна мова + субтитри. Перший вибір для початківців.</div></div>
+        <span class="badge badge-a">A2+</span>
+      </div>
+      <div class="item-row">
+        <div><div class="item-name">Die Nachrichten</div><div class="item-sub">Deutschlandfunk · Короткі новини щодня — ідеально для ранку або дороги на роботу.</div></div>
+        <span class="badge badge-b">B1+</span>
+      </div>
+      <div class="item-row">
+        <div><div class="item-name">Deutschlandfunk aktuell</div><div class="item-sub">Deutschlandfunk · Поточні події, репортажі, аналітика.</div></div>
+        <span class="badge badge-b">B2+</span>
+      </div>
+      <div class="item-row">
+        <div><div class="item-name">Der Politikpodcast</div><div class="item-sub">Deutschlandfunk · Німецька та ЄС-політика. Корисно, якщо живеш у Німеччині.</div></div>
+        <span class="badge badge-b">B2+</span>
+      </div>
+      <div class="item-row">
+        <div><div class="item-name">Hörsaal</div><div class="item-sub">Deutschlandfunk · Університетські лекції — для тих, хто готується до TestDaF/DSH.</div></div>
+        <span class="badge badge-c">C1</span>
+      </div>
+      <div class="item-row">
+        <div><div class="item-name">Der Rest ist Geschichte</div><div class="item-sub">Spotify · Історія від Античності до сьогодні. Дуже захоплюючий формат.</div></div>
+        <span class="badge badge-b">B2+</span>
+      </div>
+      <div class="item-row">
+        <div><div class="item-name">Kalenderblatt</div><div class="item-sub">Deutschlandfunk · Що сталось цього дня в історії — 3 хвилини. Щодня.</div></div>
+        <span class="badge badge-b">B1+</span>
+      </div>
+      <div class="item-row">
+        <div><div class="item-name">Wissenschaft im Brennpunkt</div><div class="item-sub">Deutschlandfunk · Актуальні наукові теми. Складно, але цікаво.</div></div>
+        <span class="badge badge-c">C1</span>
+      </div>
+      <div class="item-row">
+        <div><div class="item-name">Campus & Karriere</div><div class="item-sub">Deutschlandfunk · Студентство, ринок праці, кар'єра в Німеччині.</div></div>
+        <span class="badge badge-b">B2</span>
+      </div>
+      <div class="item-row">
+        <div><div class="item-name">Facts & Feelings</div><div class="item-sub">Deutschlandfunk · Дискусії про суспільство. Різні акценти та манери говорити.</div></div>
+        <span class="badge badge-b">B2+</span>
+      </div>
+    </div>
+
+    <div class="tip">Не розумієш 80% — це нормально. Мозок звикає до ритму мови навіть без розуміння.</div>
+  </div>
+
+  <!-- 06 YOUTUBE -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">06</span>
+      <h2>YouTube — німецька очима</h2>
+    </div>
+    <p class="intro-text">Відео — найкращий формат для вивчення вимови та інтонації. Каналам нижче можна довіряти: якісна мова, регулярний контент, реальні носії.</p>
+
+    <div class="item-list">
+      <div class="item-row">
+        <div><div class="item-name">Easy German (@EasyGerman)</div><div class="item-sub">2.5M підписників · Вуличні інтерв'ю, субтитри німецькою + англійською. Старт #1.</div></div>
+        <span class="badge badge-a">A2+</span>
+      </div>
+      <div class="item-row">
+        <div><div class="item-name">Deutsch lernen mit der DW (@dwlearngerman)</div><div class="item-sub">1.4M підписників · Безкоштовні структуровані курси від Deutsche Welle.</div></div>
+        <span class="badge badge-a">A1+</span>
+      </div>
+      <div class="item-row">
+        <div><div class="item-name">Deutsch mit Marija (@DeutschmitMarija)</div><div class="item-sub">333K підписників · Українська авторка! Граматика та лексика — чітко і по-нашому зрозуміло.</div></div>
+        <span class="badge badge-a">A1–C1</span>
+      </div>
+      <div class="item-row">
+        <div><div class="item-name">DW Deutsch (@dwdeutsch)</div><div class="item-sub">1.05M підписників · Новини та аналітика — стандартна німецька мова.</div></div>
+        <span class="badge badge-b">B1+</span>
+      </div>
+      <div class="item-row">
+        <div><div class="item-name">ARD Mediathek (@ARD)</div><div class="item-sub">850K підписників · Фільми, документалки, серіали. Справжня мова реального життя.</div></div>
+        <span class="badge badge-b">B1+</span>
+      </div>
+      <div class="item-row">
+        <div><div class="item-name">DER SPIEGEL (@derspiegel)</div><div class="item-sub">2.1M підписників · Журналістські розслідування. Рівень газети — складно, але варто.</div></div>
+        <span class="badge badge-b">B2+</span>
+      </div>
+      <div class="item-row">
+        <div><div class="item-name">MAITHINK X (@maithinkx)</div><div class="item-sub">1.49M підписників · Наука та математика від Mai Thi Nguyen-Kim. Один з кращих каналів Німеччини.</div></div>
+        <span class="badge badge-b">B2+</span>
+      </div>
+      <div class="item-row">
+        <div><div class="item-name">Breaking Lab (@BreakingLab)</div><div class="item-sub">693K підписників · Технології та наука. Молодіжна мова, динамічний монтаж.</div></div>
+        <span class="badge badge-b">B1+</span>
+      </div>
+    </div>
+
+    <div class="tip">Марія Добровольська пояснює німецьку українською — скарб для початківців!</div>
+  </div>
+
+  <!-- 07 ПРЕСА -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">07</span>
+      <h2>Преса та читання</h2>
+    </div>
+    <p class="intro-text">Читання — найкращий спосіб побудувати словниковий запас пасивно. Головне правило: якщо незрозуміло більше 30% тексту — знайди щось легше.</p>
+
+    <div class="item-list">
+      <div class="item-row">
+        <div><div class="item-name">Deutsch perfekt</div><div class="item-sub">Єдиний журнал, створений спеціально для тих хто вчить німецьку. Тексти різних рівнів зі словниковими підказками прямо на полях.</div></div>
+        <span class="badge badge-a">A2–C1</span>
+      </div>
+      <div class="item-row">
+        <div><div class="item-name">National Geographic DE</div><div class="item-sub">Природа, культура, наука. Гарна літературна мова і захопливі історії — читання стає задоволенням, а не тренуванням.</div></div>
+        <span class="badge badge-b">B1–C2</span>
+      </div>
+      <div class="item-row">
+        <div><div class="item-name">Focus</div><div class="item-sub">Суспільно-політичний тижневик. Трохи легший ніж Spiegel — хороший старт для B2.</div></div>
+        <span class="badge badge-b">B2–C2</span>
+      </div>
+      <div class="item-row">
+        <div><div class="item-name">Der Spiegel</div><div class="item-sub">Найпрестижніший німецький тижневик. Складна мова, глибока аналітика. Мета для рівня C1.</div></div>
+        <span class="badge badge-c">B2–C2</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 08 ЗАСТОСУНКИ -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">08</span>
+      <h2>Застосунки та сайти</h2>
+    </div>
+
+    <p style="font-weight:600; color: var(--accent); margin-bottom: 0.75rem;">📱 Застосунки</p>
+    <div class="app-list" style="margin-bottom: 1.5rem;">
+      <div class="app-row">
+        <span class="app-name">Deutschlandfunk</span> <span style="color:var(--text-muted); font-size:0.82rem;">iOS/Android · безкоштовно</span>
+        <div class="app-desc">Всі радіопрограми + офлайн-режим. Головний застосунок для подкастів.</div>
+      </div>
+      <div class="app-row">
+        <span class="app-name">PONS Wörterbuch</span> <span style="color:var(--text-muted); font-size:0.82rem;">iOS/Android · безкоштовно</span>
+        <div class="app-desc">Якісний нім–укр та нім–англ словник. Ідеальний для початківців.</div>
+      </div>
+      <div class="app-row">
+        <span class="app-name">Farlex German Dictionary</span> <span style="color:var(--text-muted); font-size:0.82rem;">iOS/Android · безкоштовно</span>
+        <div class="app-desc">Тлумачний нім–нім словник. Для занурення і розуміння нюансів.</div>
+      </div>
+      <div class="app-row">
+        <span class="app-name">Der Die Das Artikel</span> <span style="color:var(--text-muted); font-size:0.82rem;">iOS/Android · безкоштовно</span>
+        <div class="app-desc">1M+ завантажень. Картки + ігри для запам'ятовування роду іменників.</div>
+      </div>
+      <div class="app-row">
+        <span class="app-name">Anki</span> <span style="color:var(--text-muted); font-size:0.82rem;">iOS/Android/Desktop</span>
+        <div class="app-desc">Система інтервального повторення. Завантаж готові деки німецьких слів.</div>
+      </div>
+    </div>
+
+    <p style="font-weight:600; color: var(--accent); margin-bottom: 0.75rem;">🌐 Сайти</p>
+    <div class="app-list">
+      <div class="app-row">
+        <span class="app-name">dw.com/de/deutsch-lernen</span>
+        <div class="app-desc">Безкоштовні курси Deutsche Welle. Є адаптовані тексти новин зі словниками.</div>
+      </div>
+      <div class="app-row">
+        <span class="app-name">schubert-verlag.de</span>
+        <div class="app-desc">Безкоштовні вправи від авторів Erkundungen. Граматика + лексика онлайн.</div>
+      </div>
+      <div class="app-row">
+        <span class="app-name">nicos-weg.de</span>
+        <div class="app-desc">Серіал-курс від DW для A1–B1. Навчання через захоплюючу історію.</div>
+      </div>
+      <div class="app-row">
+        <span class="app-name">ardmediathek.de</span>
+        <div class="app-desc">Тисячі безкоштовних програм ARD: документалки, серіали, ток-шоу, субтитри.</div>
+      </div>
+      <div class="app-row">
+        <span class="app-name">zdfmediathek.de</span>
+        <div class="app-desc">Те саме від ZDF. Разом з ARD — необмежений безкоштовний контент.</div>
+      </div>
+    </div>
+
+    <div class="tip">Netflix + німецькі субтитри на знайомих серіалах = навчання без відчуття навчання</div>
+  </div>
+
+  <!-- 09 10 ПОРАД -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">09</span>
+      <h2>10 порад від практика</h2>
+    </div>
+    <p class="intro-text">Ці поради не з підручника — вони з реального шляху A1 → C2.</p>
+
+    <div class="tips-list">
+      <div class="tip-item">
+        <span class="tip-num">1.</span>
+        <div class="tip-body">
+          <strong>Слухай подкасти з першого дня</strong>
+          <p>Навіть якщо розумієш лише 5 слів. Мозок звикає до ритму і звуків. Easy German — стартова точка.</p>
+        </div>
+      </div>
+      <div class="tip-item">
+        <span class="tip-num">2.</span>
+        <div class="tip-body">
+          <strong>Вчи рід іменника одразу</strong>
+          <p>Ніколи не вчи просто «Haus» — тільки «das Haus». Міняти звичку потім буде болісно.</p>
+        </div>
+      </div>
+      <div class="tip-item">
+        <span class="tip-num">3.</span>
+        <div class="tip-body">
+          <strong>Пиши від руки</strong>
+          <p>Заповнення вправ в голові — не рахується. Моторна пам'ять критична для німецької відмінкової системи.</p>
+        </div>
+      </div>
+      <div class="tip-item">
+        <span class="tip-num">4.</span>
+        <div class="tip-body">
+          <strong>Не поспішай з розмовою</strong>
+          <p>Спочатку накопичуй вхідний матеріал. Говоріння прийде само — коли буде що сказати.</p>
+        </div>
+      </div>
+      <div class="tip-item">
+        <span class="tip-num">5.</span>
+        <div class="tip-body">
+          <strong>30 хв щодня > 5 год раз на тиждень</strong>
+          <p>Регулярність будує нейронні зв'язки. Навіть 10 хвилин подкасту в зайнятий день — прогрес.</p>
+        </div>
+      </div>
+      <div class="tip-item">
+        <span class="tip-num">6.</span>
+        <div class="tip-body">
+          <strong>Перевіряй таблиці наприкінці книг</strong>
+          <p>Там зібрані всі нерегулярні дієслова, відмінювання, прийменники. Золото, яке більшість ігнорує.</p>
+        </div>
+      </div>
+      <div class="tip-item">
+        <span class="tip-num">7.</span>
+        <div class="tip-body">
+          <strong>Знаходь контент за своїми інтересами</strong>
+          <p>Захоплюєшся фінансами? Є подкасти. Кіно? Є ARD. Ігри? Є спільноти німецькою. Навчання = хобі.</p>
+        </div>
+      </div>
+      <div class="tip-item">
+        <span class="tip-num">8.</span>
+        <div class="tip-body">
+          <strong>Не зупиняйся перед кожним незнайомим словом</strong>
+          <p>Читай далі — 80% часу контекст дасть розуміння. Зупиняйся лише на словах, що трапляються вдруге.</p>
+        </div>
+      </div>
+      <div class="tip-item">
+        <span class="tip-num">9.</span>
+        <div class="tip-body">
+          <strong>Думай німецькою вголос</strong>
+          <p>Описуй, що робиш: «Ich mache Kaffee». Звучить дурнувато, але це найдешевша розмовна практика.</p>
+        </div>
+      </div>
+      <div class="tip-item">
+        <span class="tip-num">10.</span>
+        <div class="tip-body">
+          <strong>Відстежуй прогрес</strong>
+          <p>Перечитуй текст, який здавався складним місяць тому. Відчуття прогресу — найкраща мотивація.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    Створено <strong>@AchtungDeutsch</strong> · 2024<br>
+    Гайд безкоштовний. Поширюй серед тих, хто вчить німецьку 🇩🇪
+  </div>
+
+</div>
+</body>
+</html>
